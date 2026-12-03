@@ -25,3 +25,7 @@ Forecast MAE = mean absolute error in currency units. WAPE = total absolute erro
 ## Known-value example
 
 A January invoice for two $100 units with $20 total discount and $50 unit cost posts $180 revenue and $100 COGS. A February $90 one-unit refund with one resalable unit posts −$90 revenue and −$50 COGS. Across both months revenue is $90, net COGS $50 and gross profit $40.
+
+## Measured seed-42 snapshot
+
+Through December 31, 2025, validation counted 60 products, four regions, three channels, 731 calendar days, 288 monthly budget keys, 20,000 invoice lines and 1,426 refund lines. Of the refunds, 698 cover a partial invoice quantity, 947 post in a later month, and 382 include non-resalable units. These categories can overlap.

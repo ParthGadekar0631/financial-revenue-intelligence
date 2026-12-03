@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "as_of": "2025-12-31",
+  "rows": {
+    "dim_product": 60,
+    "dim_region": 4,
+    "dim_channel": 3,
+    "calendar": 731,
+    "budget_month": 288,
+    "invoice_line": 20000,
+    "refund_line": 1426
+  },
+  "partial_refund_lines": 698,
+  "cross_month_refund_lines": 947,
+  "refund_lines_with_nonresalable_units": 382,
+  "sha256": {
+    "dim_product": "fc70bd579fc589696b9237b3da08dcc39c7cbac40b5fbbdbc2a9c3dd75d3a5d5",
+    "dim_region": "aaa71293c278bfa4684a4a62e36a43f5fd3935c783c56ea1996ee9ecaa8877d5",
+    "dim_channel": "87103bd68fa239d20690667ababbfafb217d9db6ec600f4b5eacee1b1a37ff61",
+    "calendar": "2ebb32f2a5ba1681b671f44cfbd5e7af614272da4b095aa9a3d4d34dc91f76c7",
+    "budget_month": "6bfdadc3a15f84d6a6b2182318c4b9dae55d7b179f36bfc05e72e3c886b03d1d",
+    "invoice_line": "a4b54c43c0795720f86bf8896afb39f1bea2821951dcf3fc12e4f119784ea794",
+    "refund_line": "2e1fbfb721a4b5bf9e17da8d45387b2ecccabe29adf0a0bea97879759f058290"
+  }
+}

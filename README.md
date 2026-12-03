@@ -13,3 +13,18 @@ A synthetic retail finance portfolio project. Finance and sales will use the das
 | Tue 8 | 4h | Clean-checkout verification, screenshots, demo and tagged MVP |
 
 Planned architecture: seeded CSV sources → DuckDB SQL ledger and marts → Streamlit/Plotly → monthly CSV exports. Release commands after dependency installation are `python main.py all --seed 42`, `python -m pytest -q` and `streamlit run app.py`. Day 1 delivers the contract. Executable components follow on the dates above.
+
+## Run the source checkpoint
+
+Use Python 3.11. From the project folder, create a virtual environment and activate it. On Windows PowerShell run:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python main.py generate --seed 42
+python main.py validate --seed 42
+python -m pytest -q
+```
+
+The seven CSVs are written under `data/raw/seed-42/`. Generation compares an existing snapshot before reuse. The [source quality report](outputs/source_quality_seed42.json) records table counts, return characteristics and file hashes.
