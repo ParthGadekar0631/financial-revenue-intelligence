@@ -45,3 +45,20 @@ def test_reject_bad_record(snapshot, tmp_path, table, field, value, error):
         writer.writerows(rows)
     with pytest.raises(ValueError, match=error):
         validate(target)
+
+
+def test_reject_cumulative_overreturn(snapshot, tmp_path):
+    folder, _ = snapshot
+    target = tmp_path / "repeated-refund"
+    shutil.copytree(folder, target)
+    with (target / "invoice_line.csv").open(newline="") as stream:
+        sold = {r["invoice_line_id"]: int(r["qty"]) for r in csv.DictReader(stream)}
+    path = target / "refund_line.csv"
+    with path.open(newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    full = next(r for r in rows if int(r["returned_qty"]) == sold[r["invoice_line_id"]])
+    with path.open("a", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(full))
+        writer.writerow({**full, "refund_id": "999999", "refund_amount": "0"})
+    with pytest.raises(ValueError, match="return quantity"):
+        validate(target)

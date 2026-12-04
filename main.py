@@ -5,6 +5,9 @@ import json
 import tempfile
 from pathlib import Path
 
+import duckdb
+
+from src.warehouse import build_warehouse
 from src.generation import SCHEMA, generate
 from src.validation import validate
 
@@ -31,15 +34,21 @@ def build(root: Path, seed: int) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("generate", "validate"))
+    parser.add_argument("command", choices=("generate", "validate", "warehouse"))
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--root", type=Path, default=Path("data/raw"))
+    parser.add_argument("--warehouse-dir", type=Path, default=Path("data/warehouse"))
     args = parser.parse_args()
     try:
-        report = (build(args.root, args.seed) if args.command == "generate"
-                  else validate(args.root / f"seed-{args.seed}"))
+        folder = args.root / f"seed-{args.seed}"
+        if args.command == "generate":
+            report = build(args.root, args.seed)
+        elif args.command == "warehouse":
+            report = build_warehouse(folder, args.warehouse_dir / f"seed-{args.seed}.duckdb")
+        else:
+            report = validate(folder)
         print(json.dumps({"seed": args.seed, **report}, indent=2))
-    except (OSError, ValueError, csv.Error) as exc:
+    except (OSError, ValueError, csv.Error, duckdb.Error) as exc:
         parser.exit(1, f"Source check failed: {exc}\n")
 
 

@@ -1,0 +1,2 @@
+refund_id,invoice_line_id,refund_date,returned_qty,refund_amount,resalable_qty
+1,1,2024-02-01,1,9000,1

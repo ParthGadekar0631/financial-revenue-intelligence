@@ -28,3 +28,7 @@ python -m pytest -q
 ```
 
 The seven CSVs are written under `data/raw/seed-42/`. Generation compares an existing snapshot before reuse. The [source quality report](outputs/source_quality_seed42.json) records table counts, return characteristics and file hashes.
+
+## Build the reporting tables
+
+After generating the sources, run `python main.py warehouse --seed 42`. The command validates the snapshot, reconciles revenue, costs and budgets for every monthly region/channel combination, then publishes `data/warehouse/seed-42.duckdb`. Query `signed_ledger` for individual postings, `monthly_actuals` for activity and `monthly_performance` for budget comparisons. All monetary columns are USD cents. For broader filters, recompute ratios from summed amounts and suppress budget comparisons when any selected row has a missing budget. [Seed-42 reconciliation](outputs/warehouse_seed42.json)

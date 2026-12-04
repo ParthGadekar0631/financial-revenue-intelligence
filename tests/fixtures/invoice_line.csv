@@ -1,0 +1,2 @@
+invoice_line_id,invoice_date,product_id,region_id,channel_id,qty,list_price,discount_amount,unit_cost
+1,2024-01-31,1,1,1,2,10000,2000,5000
