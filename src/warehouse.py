@@ -11,7 +11,7 @@ SQL = Path(__file__).resolve().parents[1] / "sql"
 
 
 def transform(db: duckdb.DuckDBPyConnection) -> dict:
-    for name in ("ledger", "marts"):
+    for name in ("ledger", "marts", "analysis", "forecast"):
         db.execute((SQL / f"{name}.sql").read_text(encoding="utf-8"))
     mismatches = db.execute((SQL / "reconcile.sql").read_text(encoding="utf-8")).fetchone()[0]
     if mismatches:

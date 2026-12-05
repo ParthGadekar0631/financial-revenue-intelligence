@@ -32,3 +32,7 @@ The seven CSVs are written under `data/raw/seed-42/`. Generation compares an exi
 ## Build the reporting tables
 
 After generating the sources, run `python main.py warehouse --seed 42`. The command validates the snapshot, reconciles revenue, costs and budgets for every monthly region/channel combination, then publishes `data/warehouse/seed-42.duckdb`. Query `signed_ledger` for individual postings, `monthly_actuals` for activity and `monthly_performance` for budget comparisons. All monetary columns are USD cents. For broader filters, recompute ratios from summed amounts and suppress budget comparisons when any selected row has a missing budget. [Seed-42 reconciliation](outputs/warehouse_seed42.json)
+
+## Reproduce the analysis
+
+Run `python main.py warehouse --seed 42` followed by `python -m src.analysis` to produce [six analysis CSVs](outputs/analysis_seed42). Monetary columns use USD cents except `mae_usd`. Rates are fractions. The bridge covers each reporting month, channel and product rankings cover the full 24 months, and price-volume-mix compares 2025 gross sales with 2024. Forecast evidence includes both six-month holdout scores and the January 2026 scenarios.

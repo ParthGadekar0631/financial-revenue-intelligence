@@ -26,3 +26,13 @@ Built the signed ledger, monthly actuals and monthly budget comparisons in DuckD
 - Ran `python -m pytest -q` with Python 3.11 and DuckDB 1.4.3. All 10 tests passed. The hand-authored January invoice and February refund yielded $90 net revenue, $50 net COGS and $40 gross profit. Cases covered cumulative excess returns, non-resalable units, budget-only months, missing and zero budgets, and multiple invoice lines sharing a budget key.
 
 Human review: trace invoice 1 and refund 1 in the fixture, inspect February's missing budget flag, and confirm the March zero-budget percentage is null. Next checkpoint on December 5 covers variance, margin drivers, price-volume-mix and forecast evaluation.
+
+## Day 4 · December 5, 2026
+
+Built SQL views for the monthly variance bridge, segment drivers, annual SKU decomposition and one-month-ahead forecasts. Ran `python main.py warehouse --seed 42`, `python -m src.analysis` and `python -m pytest -q`. All 12 tests passed. Independently checked all 288 bridge keys, the annual decomposition and all 14 predictions against monthly source totals from the reconciled mart. [Analysis evidence](../outputs/analysis_seed42)
+
+- Gross sales rose $185,038.93 from 2024 to 2025. New SKUs contributed $142,291.11, discontinued SKUs −$17,131.48, matched volume $24,190.88, mix $3,461.67 and price $32,226.75. The residual was zero cents.
+- Across both years, Web had the lowest gross margin (33.12%), the largest discount share of gross sales (8.36%) and the highest returned-unit share of units sold (8.71%) among the three synthetic channels.
+- On July–December 2025 net revenue, the trailing three-month mean had $13,723.51 MAE and 11.37% WAPE. Seasonal-naive had $15,945.43 MAE and 13.21% WAPE. Their January 2026 scenarios diverge at $134,878.54 and $83,961.78 respectively. Six evaluated months provide limited evidence about performance across a whole year.
+
+Human review: sum the five SKU effects, trace July's trailing prediction to April–June, and compare the two January scenarios before using either for planning. The December 6 checkpoint covers dashboard views, exports and reporting controls.
