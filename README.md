@@ -36,3 +36,9 @@ After generating the sources, run `python main.py warehouse --seed 42`. The comm
 ## Reproduce the analysis
 
 Run `python main.py warehouse --seed 42` followed by `python -m src.analysis` to produce [six analysis CSVs](outputs/analysis_seed42). Monetary columns use USD cents except `mae_usd`. Rates are fractions. The bridge covers each reporting month, channel and product rankings cover the full 24 months, and price-volume-mix compares 2025 gross sales with 2024. Forecast evidence includes both six-month holdout scores and the January 2026 scenarios.
+
+## Open the dashboard
+
+After building the seed-42 warehouse, run `streamlit run app.py` in the activated environment. Select **Executive performance** for monthly revenue and profit against budget. Under **Budget variance**, narrow the months, region and channel to trace a shortfall and download the reconciliation or assigned exceptions. **Margin and returns** drills into product results and the latest 100 matching postings. **Forecast and reporting quality** uses the full company history and runs the source-to-report check.
+
+The [functional requirements](docs/FRD.md) define proposed thresholds, sign-off roles and the close calendar. The [workflow diagrams](docs/process_maps.md) show how a failed reconciliation returns to the analyst.

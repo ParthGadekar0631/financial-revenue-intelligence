@@ -36,3 +36,13 @@ Built SQL views for the monthly variance bridge, segment drivers, annual SKU dec
 - On July–December 2025 net revenue, the trailing three-month mean had $13,723.51 MAE and 11.37% WAPE. Seasonal-naive had $15,945.43 MAE and 13.21% WAPE. Their January 2026 scenarios diverge at $134,878.54 and $83,961.78 respectively. Six evaluated months provide limited evidence about performance across a whole year.
 
 Human review: sum the five SKU effects, trace July's trailing prediction to April–June, and compare the two January scenarios before using either for planning. The December 6 checkpoint covers dashboard views, exports and reporting controls.
+
+## Day 5 · December 6, 2026
+
+Delivered four Streamlit views, period/region/channel filters, an actuals-only SKU drill, contextual reconciliation and exception CSVs, and the FRD, close calendar, backlog and process maps. The forecast and reconciliation check use company-wide scope. The proposed material shortfall threshold is at least $1,000 and at least 5% below revenue budget.
+
+- Started the dashboard on loopback with Streamlit 1.50.0. Its health endpoint returned HTTP 200. Exercised all four pages with Streamlit AppTest, including West/Web filters and SKU 1. Fixed a month-slider serialization issue found on the first test run.
+- Ran `python -m pytest -q` on Python 3.11. All 15 tests passed, including a fresh seed-42 database, filtered displayed totals, raw invoice/refund reconciliation, export context, inclusive exception boundaries and proposed owners.
+- The [December 2025 West/Web exception](../outputs/dec2025_west_web_exception.csv) shows $9,024.67 net revenue against $18,316.48 budget, a $9,291.81 shortfall (50.73%). The assigned role is Sales director. This is a synthetic example. No stakeholder approval has been recorded.
+
+Human review: select December 2025, West and Web on Budget variance. Download exceptions and compare the amount and owner above. Open Margin and returns to trace individual postings. December 7 covers the RTM, UAT, findings and executive decision memo.
