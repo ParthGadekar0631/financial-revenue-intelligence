@@ -1,0 +1,3 @@
+model,months,mae_usd,wape
+seasonal_naive,6,15945.426666666668,0.13213905402183945
+trailing_mean,6,15812.41,0.13103675071758136

@@ -20,3 +20,24 @@ SELECT model, min(month) AS first_target, max(month) AS last_target, count(*) AS
        avg(abs(actual-prediction))/100 AS mae_usd,
        sum(abs(actual-prediction))/nullif(sum(abs(actual)),0) AS wape
 FROM forecast_predictions WHERE actual IS NOT NULL GROUP BY model;
+
+-- Six forecasts issued at the June close. All estimation inputs precede the holdout.
+CREATE VIEW fixed_holdout_predictions AS
+WITH monthly AS (
+    SELECT month, sum(net_revenue) AS actual FROM monthly_performance GROUP BY month
+), training AS (
+    SELECT * FROM monthly WHERE month < DATE '2025-07-01'
+), forecasts AS (
+    SELECT t.month, t.actual, DATE '2025-06-01' AS history_through,
+           prior.actual AS seasonal_naive,
+           (SELECT round(avg(actual))::BIGINT FROM training WHERE month >= DATE '2025-04-01') AS trailing_mean
+    FROM monthly t JOIN training prior ON prior.month = t.month - INTERVAL '1 year'
+    WHERE t.month BETWEEN DATE '2025-07-01' AND DATE '2025-12-01'
+)
+SELECT month, actual, history_through, model, prediction
+FROM forecasts UNPIVOT (prediction FOR model IN (seasonal_naive, trailing_mean));
+
+CREATE VIEW fixed_holdout_scores AS
+SELECT model, count(*) AS months, avg(abs(actual-prediction))/100 AS mae_usd,
+       sum(abs(actual-prediction))/nullif(sum(abs(actual)),0) AS wape
+FROM fixed_holdout_predictions GROUP BY model;

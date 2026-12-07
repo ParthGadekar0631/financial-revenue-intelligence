@@ -11,3 +11,5 @@
 | Use the trailing mean and seasonal-naive as separate January scenarios. | Their January estimates are $134,878.54 and $83,961.78. The trailing mean had lower absolute error on the six evaluated months, which excluded January. | Finance records both estimates before month end and compares each with January actuals when available. |
 
 Independent source checks matched all 288 month/region/channel combinations across nine measures. Proposed owners and actions await human review. [Supporting findings and evidence](findings.md) · [Acceptance results](UAT.md)
+
+With all six forecasts frozen at the June close, the trailing mean and seasonal-naive produced similar WAPE (13.10% and 13.21%). This supports carrying both scenarios. [Fixed-origin comparison](../outputs/analysis_seed42/fixed_holdout_scores.csv)

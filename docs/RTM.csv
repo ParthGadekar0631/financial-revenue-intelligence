@@ -2,6 +2,6 @@ requirement,priority,proposed_owner,acceptance,implementation,verification,uat,e
 FI-01,Must,Finance manager,Ledger ties to invoices and returns to the cent,sql/ledger.sql,tests/test_warehouse.py::test_cross_month_balances_and_budget_coverage,U01,outputs/qa_selected_periods.csv
 FI-02,Must,Finance manager,Monthly budget stays unique and zero denominators yield null,sql/marts.sql,tests/test_warehouse.py::test_nonresalable_cost_and_repeated_budget_key,U02,outputs/test_summary.txt
 FI-03,Must,Sales director,Bridge ties to variance and SKU effects explain gross change,sql/analysis.sql,tests/test_analysis.py::test_bridge_and_ordered_price_volume_mix,U03,outputs/analysis_seed42/price_volume_mix.csv
-FI-04,Must,Data analyst,Compare rolling predictions using only prior months,sql/forecast.sql,tests/test_analysis.py::test_forecast_cutoff_scores_and_zero_denominator,U04,outputs/analysis_seed42/forecast_scores.csv
+FI-04,Must,Data analyst,Evaluate frozen and rolling forecasts with eligible history,sql/forecast.sql,tests/test_analysis.py::test_forecast_cutoff_scores_and_zero_denominator,U04,outputs/analysis_seed42/forecast_scores.csv
 FI-05,Must,Business analyst,Defined close workflow and assigned exception owner,docs/process_maps.md,tests/test_dashboard.py::test_exception_boundary_and_owners,U05,docs/FRD.md
 FI-06,Must,Data analyst,Filtered metrics match source and CSV identifies scope,src/reporting.py,tests/test_dashboard.py::test_filtered_download_and_raw_postings,U06,outputs/dec2025_west_web_exception.csv

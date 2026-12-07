@@ -10,3 +10,5 @@
 
 - Decompose 2024 to 2025 gross invoice sales. For SKUs sold in both years, apply current total volume to the base-year weighted price, then current SKU mix at base SKU prices, then current prices. Round intermediate portfolio values to cents before differencing. New and discontinued SKUs contribute their signed gross sales separately. Discounts and posting-date refunds enter the net-revenue bridge separately.
 - Forecast total monthly net revenue one month ahead. Start with January 2024–June 2025 as history, then roll forward through the six July–December 2025 targets. For each target use the same month one year earlier or the preceding three completed months. Round predictions to cents. January 2026 uses all available history and is excluded from scoring.
+
+- The release also evaluates six July–December 2025 targets issued from a single June close. Seasonal-naive uses each target’s prior-year month. The trailing baseline holds the April–June mean constant for all six targets. Actuals enter only the scoring step. January 2026 remains a separate, one-month forecast issued after the December close.

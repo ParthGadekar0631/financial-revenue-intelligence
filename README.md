@@ -12,7 +12,7 @@ A synthetic retail finance portfolio project. Finance and sales will use the das
 | Mon 7 | 5h | UAT, RTM, exception reconciliation and executive brief |
 | Tue 8 | 4h | Clean-checkout verification, screenshots, demo and tagged MVP |
 
-Planned architecture: seeded CSV sources → DuckDB SQL ledger and marts → Streamlit/Plotly → monthly CSV exports. Release commands after dependency installation are `python main.py all --seed 42`, `python -m pytest -q` and `streamlit run app.py`. Day 1 delivers the contract. Executable components follow on the dates above.
+Architecture: seeded CSV sources → DuckDB SQL ledger and marts → Streamlit/Plotly → monthly CSV exports. Release commands after dependency installation are `python main.py all --seed 42`, `python -m pytest -q` and `streamlit run app.py`. The all command generates and validates sources, builds and reconciles the database, and exports eight analytical CSVs.
 
 ## Run the source checkpoint
 
@@ -22,8 +22,7 @@ Use Python 3.11. From the project folder, create a virtual environment and activ
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python main.py generate --seed 42
-python main.py validate --seed 42
+python main.py all --seed 42
 python -m pytest -q
 ```
 
@@ -35,7 +34,7 @@ After generating the sources, run `python main.py warehouse --seed 42`. The comm
 
 ## Reproduce the analysis
 
-Run `python main.py warehouse --seed 42` followed by `python -m src.analysis` to produce [six analysis CSVs](outputs/analysis_seed42). Monetary columns use USD cents except `mae_usd`. Rates are fractions. The bridge covers each reporting month, channel and product rankings cover the full 24 months, and price-volume-mix compares 2025 gross sales with 2024. Forecast evidence includes both six-month holdout scores and the January 2026 scenarios.
+Run `python main.py warehouse --seed 42` followed by `python -m src.analysis` to produce [eight analysis CSVs](outputs/analysis_seed42). Monetary columns use USD cents except `mae_usd`. Rates are fractions. The bridge covers each reporting month, channel and product rankings cover the full 24 months, and price-volume-mix compares 2025 gross sales with 2024. Forecast evidence includes both six-month holdout scores and the January 2026 scenarios.
 
 ## Open the dashboard
 
@@ -46,3 +45,11 @@ The [functional requirements](docs/FRD.md) define proposed thresholds, sign-off 
 ## Review the close
 
 The [executive brief](docs/executive_brief.md) summarizes the December West/Web shortfall, Web returns and the January forecast decision. Review the [acceptance results](docs/UAT.md) and [requirements matrix](docs/RTM.csv). Run `python -m src.close_qa` after building seed 42 to reproduce the independent monthly checks.
+
+## Portfolio demonstration
+
+Start with the [2–3 minute walkthrough](docs/demo.md), then open the [KPI definitions](docs/data_dictionary.md). All figures describe a fictional retailer in USD. Gross profit excludes operating expenses and taxes. Holdout scores cover six months, and both January scenarios are estimates.
+
+![Executive dashboard](outputs/screenshots/executive.png)
+
+[Budget variance](outputs/screenshots/budget.png) · [Margin and returns](outputs/screenshots/margin.png) · [Forecast and quality](outputs/screenshots/forecast.png)

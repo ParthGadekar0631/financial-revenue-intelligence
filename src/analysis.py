@@ -7,6 +7,8 @@ from tempfile import TemporaryDirectory
 import duckdb
 
 EXHIBITS = {
+    "fixed_holdout_predictions": "SELECT * FROM fixed_holdout_predictions ORDER BY month, model",
+    "fixed_holdout_scores": "SELECT * FROM fixed_holdout_scores ORDER BY model",
     "forecast_scores": "SELECT * FROM forecast_scores ORDER BY model",
     "forecast_predictions": "SELECT * FROM forecast_predictions ORDER BY month, model",
     "price_volume_mix": "SELECT * FROM price_volume_mix",

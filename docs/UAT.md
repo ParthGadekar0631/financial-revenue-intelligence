@@ -13,3 +13,5 @@ Executed December 7, 2026 by the implementation agent on Python 3.11. The cases 
 | H01 · Human review | Human reviewer opens the app, inspects two underlying records per important KPI, independently reproduces a metric and reviews requirements. | Recorded reviewer decision before portfolio use. | Awaiting human review. | Not run |
 
 Reproduce with `python -m pytest -q -rA` and `python -m src.close_qa` after generating seed 42 and building its warehouse. [Test transcript](../outputs/test_summary.txt) · [Independent source totals](../outputs/qa_selected_periods.csv)
+
+Release check for U04: issued all 12 model/target predictions from the June cutoff, then changed every holdout actual to zero. The fixed predictions stayed identical and both WAPE values became null. The rolling check continues to test the one-month operating scenario.

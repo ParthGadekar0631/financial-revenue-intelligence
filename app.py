@@ -83,8 +83,10 @@ def margin(db):
 def forecast(db):
     st.caption("Company-wide forecasts · July–December 2025 holdout · January 2026 scenarios")
     st.dataframe(db.sql("""
-        SELECT model, months, round(mae_usd,2) AS mae_usd, round(wape*100,2) AS wape_pct FROM forecast_scores
-        ORDER BY model
+        SELECT 'Frozen at June close' AS evaluation, model, months, round(mae_usd,2) AS mae_usd,
+               round(wape*100,2) AS wape_pct FROM fixed_holdout_scores
+        UNION ALL SELECT 'Rolling monthly', model, months, round(mae_usd,2), round(wape*100,2) FROM forecast_scores
+        ORDER BY evaluation, model
     """).df(), hide_index=True)
     values = db.sql("""
         SELECT month, model, prediction/100 AS prediction_usd, actual/100 AS actual_usd
