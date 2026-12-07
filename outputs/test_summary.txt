@@ -2,7 +2,7 @@
 =================================== PASSES ====================================
 _________________________ test_four_pages_and_filters _________________________
 ---------------------------- Captured stderr call -----------------------------
-2026-12-07 15:27:40.747 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-07 15:37:29.245 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 =========================== short test summary info ===========================
 PASSED tests/test_analysis.py::test_bridge_and_ordered_price_volume_mix
 PASSED tests/test_analysis.py::test_forecast_cutoff_scores_and_zero_denominator
@@ -19,4 +19,4 @@ PASSED tests/test_sources.py::test_reject_bad_record[budget_month-month-2024-01-
 PASSED tests/test_sources.py::test_reject_cumulative_overreturn
 PASSED tests/test_warehouse.py::test_cross_month_balances_and_budget_coverage
 PASSED tests/test_warehouse.py::test_nonresalable_cost_and_repeated_budget_key
-15 passed in 11.72s
+15 passed in 29.16s

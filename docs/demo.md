@@ -13,3 +13,5 @@
 ## Human review
 
 Read the six rows in the [requirements matrix](RTM.csv) and the [acceptance record](UAT.md). Inspect at least two source records per important KPI, including budget and forecast inputs. Use the posting examples above to start. Recalculate a selected metric independently, trace each quoted figure to a test or export, and record the reviewer’s decision before résumé use.
+
+For a budget spot-check, compare West/Web November and December source records. Their revenue budgets are $16,831.36 and $18,316.48, and their profit budgets are $5,386.03 and $5,861.27. For the January trailing forecast, average the October, November and December company net revenues of $106,425.35, $135,961.93 and $162,248.33, then round to cents ($134,878.54).

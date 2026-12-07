@@ -54,3 +54,9 @@ Ran `python -m pytest -q -rA` with 15 passes and `python -m src.close_qa` with e
 Delivered the [requirements matrix](RTM.csv), [acceptance results](UAT.md), [three findings](findings.md), [executive brief](executive_brief.md) and [test evidence](../outputs/test_summary.txt). All six technical acceptance cases passed. Human sign-off remains open.
 
 Human review: reproduce the $9,291.81 December West/Web miss, inspect two underlying records per important KPI, and review the proposed actions with the memo. December 8 is the clean-checkout build, screenshots, demo script and verified release tag.
+
+## Release · December 7, 2026
+
+Completed the scheduled December 8 release work early at the requester’s direction. Built implementation revision 23ebc12 from a separate local clone with a fresh Python 3.11 environment and dependencies installed from requirements.txt. Ran `python main.py all --seed 42`, `python -m src.close_qa` and `python -m pytest -q -rA`. All eight analysis CSVs were generated, the 21,426 postings reconciled across all 288 reporting groups, and all 15 tests passed. The frozen-holdout test changes every holdout actual and confirms all twelve predictions stay unchanged.
+
+Captured the four running dashboard pages in Edge with Playwright and inspected the screenshots. The [demo](demo.md) includes signed transaction examples, a budget spot-check and reproducible forecast inputs. The [test transcript](../outputs/test_summary.txt) records the clean run. The remaining human portfolio review is H01 in UAT.
