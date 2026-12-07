@@ -1,0 +1,22 @@
+...............                                                          [100%]
+=================================== PASSES ====================================
+_________________________ test_four_pages_and_filters _________________________
+---------------------------- Captured stderr call -----------------------------
+2026-12-07 15:27:40.747 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+=========================== short test summary info ===========================
+PASSED tests/test_analysis.py::test_bridge_and_ordered_price_volume_mix
+PASSED tests/test_analysis.py::test_forecast_cutoff_scores_and_zero_denominator
+PASSED tests/test_dashboard.py::test_filtered_download_and_raw_postings
+PASSED tests/test_dashboard.py::test_four_pages_and_filters
+PASSED tests/test_dashboard.py::test_exception_boundary_and_owners
+PASSED tests/test_sources.py::test_reproducible
+PASSED tests/test_sources.py::test_reject_bad_record[invoice_line-product_id-999-unknown dimension]
+PASSED tests/test_sources.py::test_reject_bad_record[invoice_line-list_price-4.5-invalid nonnegative integer]
+PASSED tests/test_sources.py::test_reject_bad_record[refund_line-returned_qty-999-return quantity]
+PASSED tests/test_sources.py::test_reject_bad_record[refund_line-refund_amount-99999999-excess refund cents]
+PASSED tests/test_sources.py::test_reject_bad_record[refund_line-refund_date-2024-01-01-precedes invoice]
+PASSED tests/test_sources.py::test_reject_bad_record[budget_month-month-2024-01-02-budget coverage]
+PASSED tests/test_sources.py::test_reject_cumulative_overreturn
+PASSED tests/test_warehouse.py::test_cross_month_balances_and_budget_coverage
+PASSED tests/test_warehouse.py::test_nonresalable_cost_and_repeated_budget_key
+15 passed in 11.72s

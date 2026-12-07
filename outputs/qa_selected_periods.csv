@@ -1,0 +1,3 @@
+month,region_id,channel_id,gross_sales_cents,discounts_cents,refunds_cents,net_revenue_cents,net_cogs_cents,gross_profit_cents,revenue_budget_cents,profit_budget_cents,variance_cents
+2024-06,3,1,698361,56021,57393,584947,388947,196000,1499400,479808,-914453
+2025-12,4,2,1168990,229127,37396,902467,686304,216163,1831648,586127,-929181

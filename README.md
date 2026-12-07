@@ -42,3 +42,7 @@ Run `python main.py warehouse --seed 42` followed by `python -m src.analysis` to
 After building the seed-42 warehouse, run `streamlit run app.py` in the activated environment. Select **Executive performance** for monthly revenue and profit against budget. Under **Budget variance**, narrow the months, region and channel to trace a shortfall and download the reconciliation or assigned exceptions. **Margin and returns** drills into product results and the latest 100 matching postings. **Forecast and reporting quality** uses the full company history and runs the source-to-report check.
 
 The [functional requirements](docs/FRD.md) define proposed thresholds, sign-off roles and the close calendar. The [workflow diagrams](docs/process_maps.md) show how a failed reconciliation returns to the analyst.
+
+## Review the close
+
+The [executive brief](docs/executive_brief.md) summarizes the December West/Web shortfall, Web returns and the January forecast decision. Review the [acceptance results](docs/UAT.md) and [requirements matrix](docs/RTM.csv). Run `python -m src.close_qa` after building seed 42 to reproduce the independent monthly checks.

@@ -46,3 +46,11 @@ Delivered four Streamlit views, period/region/channel filters, an actuals-only S
 - The [December 2025 West/Web exception](../outputs/dec2025_west_web_exception.csv) shows $9,024.67 net revenue against $18,316.48 budget, a $9,291.81 shortfall (50.73%). The assigned role is Sales director. This is a synthetic example. No stakeholder approval has been recorded.
 
 Human review: select December 2025, West and Web on Budget variance. Download exceptions and compare the amount and owner above. Open Margin and returns to trace individual postings. December 7 covers the RTM, UAT, findings and executive decision memo.
+
+## Day 6 · December 7, 2026
+
+Ran `python -m pytest -q -rA` with 15 passes and `python -m src.close_qa` with exact agreement on nine measures across all 288 monthly region/channel keys. The independent check read invoice, refund and budget CSVs and compared them to the reporting mart. Saved June 2024 East/Store and December 2025 West/Web as reproducible examples.
+
+Delivered the [requirements matrix](RTM.csv), [acceptance results](UAT.md), [three findings](findings.md), [executive brief](executive_brief.md) and [test evidence](../outputs/test_summary.txt). All six technical acceptance cases passed. Human sign-off remains open.
+
+Human review: reproduce the $9,291.81 December West/Web miss, inspect two underlying records per important KPI, and review the proposed actions with the memo. December 8 is the clean-checkout build, screenshots, demo script and verified release tag.
