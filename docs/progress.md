@@ -60,3 +60,17 @@ Human review: reproduce the $9,291.81 December West/Web miss, inspect two underl
 Completed the scheduled December 8 release work early at the requester’s direction. Built implementation revision 23ebc12 from a separate local clone with a fresh Python 3.11 environment and dependencies installed from requirements.txt. Ran `python main.py all --seed 42`, `python -m src.close_qa` and `python -m pytest -q -rA`. All eight analysis CSVs were generated, the 21,426 postings reconciled across all 288 reporting groups, and all 15 tests passed. The frozen-holdout test changes every holdout actual and confirms all twelve predictions stay unchanged.
 
 Captured the four running dashboard pages in Edge with Playwright and inspected the screenshots. The [demo](demo.md) includes signed transaction examples, a budget spot-check and reproducible forecast inputs. The [test transcript](../outputs/test_summary.txt) records the clean run. The remaining human portfolio review is H01 in UAT.
+
+## December 8 · Final project diagnostics
+
+Verified GitHub release v1.0.0 (896f8af) in a fresh checkout of the remote tag. A new Python 3.11 environment passed dependency checks for all 42 installed packages. The full seed-42 build and all 15 tests passed.
+
+| Area | Independent evidence |
+|---|---|
+| Source scope | All seven raw file hashes matched the published manifest. The build produced 20,000 invoice lines, 1,426 refunds, 60 products, four regions, three channels, 731 dates and 288 budget keys. |
+| Accounting and exports | Nine raw-source measures matched the reporting mart across all 288 keys. All eight regenerated analysis CSVs and both selected-period reconciliation rows matched the release. |
+| Analysis | Recomputed 24 monthly variance bridges, the annual SKU bridge tie-out, 26 model/target predictions and four MAE/WAPE pairs from exported values. All matched. |
+| Interface | Opened the fresh build in Edge. All four views rendered. Downloaded both actual dashboard CSVs. Reconciliation had 288 rows, $2,485,836.25 revenue and $844,676.01 gross profit. The exception download exactly matched its 266 flagged rows. Currency and cutoff were correct. |
+| Handoff | Local documentation links resolved. Technical acceptance is complete. Human portfolio review H01 remains pending. |
+
+The synthetic scenario triggers exceptions for 266 of 288 month/region/channel combinations. This is 92.4% of the two-year sample and would produce a large review queue. The proposed thresholds and budget assumptions merit human review before reuse with business data.
